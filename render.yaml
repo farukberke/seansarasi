@@ -37,14 +37,14 @@ services:
       - key: VITE_API_URL # public API URL, e.g. https://innerspace-api.onrender.com (build time)
         sync: false
 
-  # --- API + Celery worker + beat in ONE container (Starter, 512 MB) ---
+  # --- API + Celery worker + beat in ONE container (Free, 512 MB; spins down when idle) ---
   # `start.sh` runs uvicorn and a thread-pool Celery worker with embedded beat; if either
   # dies the container exits and Render restarts it. Database: Supabase (free), not Render.
   - type: web
     name: innerspace-api
     runtime: docker
     region: frankfurt
-    plan: starter
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     dockerCommand: ./start.sh
